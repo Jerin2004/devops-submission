@@ -1,0 +1,16 @@
+[Unit]
+Description=iii Engine
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/quickstart/may-2026/devops/quickstart
+ExecStart=/root/.local/bin/iii --config config.yaml
+Restart=always
+RestartSec=5
+Environment=PATH=/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target

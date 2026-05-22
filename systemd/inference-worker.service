@@ -1,0 +1,19 @@
+[Unit]
+Description=iii Inference Worker (Python / Gemma-3-270M)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/quickstart/may-2026/devops/quickstart
+ExecStart=/root/.local/bin/iii worker add ./workers/inference-worker
+Restart=always
+RestartSec=10
+# III_ENGINE_URL must point to vm-engine's private IP
+Environment=III_ENGINE_URL=ws://ENGINE_PRIVATE_IP:49134
+Environment=PATH=/root/.local/bin:/opt/inference-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=VIRTUAL_ENV=/opt/inference-venv
+
+[Install]
+WantedBy=multi-user.target

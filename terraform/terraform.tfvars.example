@@ -1,0 +1,6 @@
+# Copy this file to terraform.tfvars and fill in your project ID
+# Find your project ID in the GCP Console top bar
+
+project_id = "YOUR-GCP-PROJECT-ID"
+region     = "us-central1"
+zone       = "us-central1-a"
